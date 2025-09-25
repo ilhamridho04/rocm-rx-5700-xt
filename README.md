@@ -23,8 +23,9 @@ sudo apt update
 
 ## Step 2. Install amdgpu-install package
 ```bash
-wget https://repo.radeon.com/amdgpu-install/22.20.5/ubuntu/focal/amdgpu-install_22.20.50205-1_all.deb
-sudo apt install ./amdgpu-install_22.20.50205-1_all.deb
+sudo apt install wget gnupg2 software-properties-common -y
+wget -qO - https://repo.radeon.com/rocm/rocm.gpg.key | sudo apt-key add -
+echo 'deb [arch=amd64] https://repo.radeon.com/rocm/apt/5.2.5 ubuntu main' | sudo tee /etc/apt/sources.list.d/rocm.list
 ```
 
 ## Step 3. Install ROCm (without DKMS kernel driver)
